@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google" content="translate" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <script>
+      (function () {
+        const isLocalFile = window.location.protocol === "file:";
+        const pathname = window.location.pathname;
+        const isRootSourceFile =
+          isLocalFile &&
+          pathname.endsWith("/index.html") &&
+          !pathname.includes("/public_html/") &&
+          !pathname.includes("/docs/") &&
+          !pathname.includes("/dist/");
+
+        if (!isRootSourceFile) return;
+
+        const target = window.location.href.replace(/index\.html(?:#.*)?$/, "public_html/index.html");
+        window.location.replace(target);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+    <title>VINET - Streaming Anime & Film</title>
+    <style>
+      /* Hide default Google Translate banner / toolbar */
+      .goog-te-banner-frame,
+      .skiptranslate {
+        display: none !important;
+      }
+      body {
+        top: 0 !important;
+      }
+      /* Hide google attribution & gadget UI (we use custom switcher) */
+      .goog-te-gadget {
+        font-size: 0 !important;
+      }
+      .goog-te-gadget > span,
+      .goog-te-gadget > div {
+        display: none !important;
+      }
+      .goog-logo-link,
+      .goog-te-gadget .goog-te-combo {
+        display: none !important;
+      }
+      /* Avoid blue highlights on translated text */
+      font,
+      font:focus,
+      font:hover {
+        background-color: transparent !important;
+        box-shadow: none !important;
+      }
+      /* Hide Google Translate iframe popup tooltip */
+      iframe.goog-te-menu-frame {
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6) !important;
+      }
+      #goog-gt-tt,
+      .goog-tooltip,
+      .goog-tooltip:hover,
+      .goog-text-highlight {
+        display: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Fallback loading screen shown while JS loads/parses -->
+      <script>window.__bootStart = Date.now();</script>
+      <div id="boot-fallback" style="position:fixed;inset:0;background:#0a0a0a;display:flex;align-items:center;justify-content:center;z-index:9999">
+        <div id="boot-box" style="text-align:center;position:relative">
+          <img src="https://cdn.corenexis.com/files/c/1568427720.png" alt="VINET" style="height:70px;width:auto;max-width:72vw;object-fit:contain;filter:drop-shadow(0 12px 32px rgba(249,115,22,.35));animation:logoIn 1.2s cubic-bezier(.2,.9,.2,1), floatlogo 3.2s ease-in-out 1.2s infinite" />
+          <div style="margin:22px auto 0;width:170px;height:3px;border-radius:9999px;background:rgba(255,255,255,0.08);overflow:hidden">
+            <div style="height:100%;width:36%;border-radius:9999px;background:linear-gradient(to right,#dc2626,#f97316);animation:loadbar 2.4s ease-in-out infinite"></div>
+          </div>
+          <div id="boot-warning" style="display:none;margin-top:18px;max-width:360px;color:rgba(255,255,255,.55);font-family:system-ui;font-size:12px;line-height:1.55">
+            App did not start. If this is InfinityFree, upload the generated <b>public_html/index.html</b> after running <b>npm run build</b>. Do not upload the source <b>index.html</b>.
+          </div>
+        </div>
+      </div>
+      <style>
+        @keyframes loadbar{0%{transform:translateX(-110%)}55%{transform:translateX(210%)}100%{transform:translateX(360%)}}
+        @keyframes logoIn{0%{opacity:0;transform:scale(.88) translateY(10px);filter:blur(8px)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+        @keyframes floatlogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+      </style>
+    </div>
+    <!-- Hidden container required by Google Translate widget -->
+    <div id="google_translate_element" style="display: none"></div>
+    <noscript><div style="background:#0a0a0a;color:#fff;padding:40px;text-align:center;font-family:system-ui">JavaScript must be enabled to run VINET.</div></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Remove fallback once React renders
+      (function(){
+        var f = document.getElementById('boot-fallback');
+        if (!f) return;
+        var obs = new MutationObserver(function(){
+          if (document.getElementById('root').children.length > 2) {
+            var elapsed = Date.now() - (window.__bootStart || Date.now());
+            var wait = Math.max(0, 2500 - elapsed);
+            setTimeout(function(){
+              f.style.transition = 'opacity 0.55s ease';
+              f.style.opacity = '0';
+              setTimeout(function(){ f.remove(); obs.disconnect(); }, 650);
+            }, wait);
+          }
+        });
+        obs.observe(document.getElementById('root'), {childList: true, subtree: true});
+        // If React never mounts, do NOT go white. Show deployment hint.
+        setTimeout(function(){
+          var warn = document.getElementById('boot-warning');
+          if (f && f.parentNode && warn) warn.style.display = 'block';
+        }, 7000);
+      })();
+    </script>
+  </body>
+</html>

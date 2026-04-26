@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  pointer-events: auto;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Custom thin scrollbar for dropdowns */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(220, 38, 38, 0.3);
+  color: #ffffff;
+}
+
+/* ===== Google Translate cleanup ===== */
+/* Hide top banner & strip injected by Google Translate */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+/* Suppress translation tooltips & highlights */
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+/* Force translated <font> tags to inherit color/font (Google wraps text in <font>) */
+font[style] {
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit !important;
+}
+/* Hide hidden helper container */
+#google_translate_element {
+  display: none !important;
+}
+
+/* ============================================================
+   MOBILE PERFORMANCE — only applies ≤ 1023px
+   ============================================================ */
+@media (max-width: 1023px) {
+  /* Disable heavy blur effects globally on mobile */
+  .backdrop-blur-2xl,
+  .backdrop-blur-xl,
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(6px) !important;
+  }
+
+  /* Disable framer-motion scale transitions (GPU heavy) */
+  .group-hover\:scale-110,
+  .hover\:scale-105,
+  .hover\:-translate-y-1 {
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  /* Disable box-shadows that cause layer creation */
+  .shadow-2xl,
+  .shadow-xl {
+    --tw-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Perf: disable the ambient orb blobs on mobile */
+  .fixed.inset-0.pointer-events-none > div {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   MOVIE ROW — horizontal scroll (mobile only ≤ 639px)
+   ============================================================ */
+@media (max-width: 639px) {
+  .movie-row {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.5rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 0.75rem;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .movie-row::-webkit-scrollbar {
+    display: none;
+  }
+  .movie-row > div {
+    flex-shrink: 0 !important;
+    width: 108px !important;
+    scroll-snap-align: start;
+  }
+
+  /* Compact grid for search/filter results */
+  .movie-grid-small {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.625rem !important;
+  }
+}
